@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/config/examples/ollama-computer-use/README.md
 /ollama-and-open-computer-use:
-  en: 9f5daf2fe7d0ae7b
-  zh: 8c8dabacc06c4028
+  en: ec46b1c2711628d2
+  zh: bc92e49f718bf350

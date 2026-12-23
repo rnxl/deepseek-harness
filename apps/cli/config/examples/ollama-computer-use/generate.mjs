@@ -63,7 +63,7 @@ async function main() {
           api: 'openai-completions',
           baseURL: new URL('/v1', host).href,
           headers: { Authorization: 'Bearer ollama' },
-          defaultContextWindow: 8192,
+          defaultContextWindow: 16384,
           defaultMaxTokens: 4096,
           compat: {
             supportsStore: false,
