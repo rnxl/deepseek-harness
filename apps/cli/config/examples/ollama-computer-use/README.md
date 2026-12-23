@@ -19,4 +19,6 @@ Select an Ollama model and try a read-only first task such as “Use Open Comput
 
 Discovery runs when the overlay is generated. Generate a new file and launch with that file after pulling or removing models. The generator reads Ollama's local model list and capability metadata. It includes local models that advertise tool calling and enables image input for those that also advertise vision. Set `OLLAMA_HOST` for a different loopback origin. The overlay configures Harness's context and output fallbacks at 16384 and 4096 tokens.
 
+A model's own `num_ctx` overrides the server setting. If the generator reports a small `num_ctx`, create a new tag using an [Ollama Modelfile](https://docs.ollama.com/modelfile) with `FROM <existing-tag>` and `PARAMETER num_ctx 16384`, then regenerate the overlay and select the new tag.
+
 The installed Desktop app uses the same Web runtime. To apply the overlay there, incorporate its two inserted rows into the Desktop profile's `cordis.patch.yml` under your Harness home, then restart Desktop.

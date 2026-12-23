@@ -2,6 +2,8 @@ import { access, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { constants } from 'node:fs'
 
+const contextWindow = 16384
+
 async function ollama(endpoint, options) {
   const response = await fetch(endpoint, {
     ...options,
@@ -31,6 +33,12 @@ async function discoverModels(host) {
     if (!capabilities.includes('tools')) continue
     // Cloud aliases run outside the local Ollama host.
     if (details.remote_host || details.remote_model || id.endsWith(':cloud')) continue
+    const contextOverride = typeof details.parameters === 'string'
+      ? details.parameters.match(/^num_ctx\s+(\d+)[ \t]*$/m)?.[1]
+      : undefined
+    if (contextOverride !== undefined && Number(contextOverride) < contextWindow) {
+      console.warn(`${id} sets num_ctx to ${contextOverride}. Use a larger-context Ollama tag for Harness tasks.`)
+    }
     models.push({ id, input: capabilities.includes('vision') ? ['text', 'image'] : ['text'] })
   }
   if (models.length === 0) throw new Error('No installed local Ollama models advertise tool calling')
@@ -63,7 +71,7 @@ async function main() {
           api: 'openai-completions',
           baseURL: new URL('/v1', host).href,
           headers: { Authorization: 'Bearer ollama' },
-          defaultContextWindow: 16384,
+          defaultContextWindow: contextWindow,
           defaultMaxTokens: 4096,
           compat: {
             supportsStore: false,
