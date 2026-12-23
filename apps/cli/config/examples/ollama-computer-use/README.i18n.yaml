@@ -1,0 +1,7 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/cli/config/examples/ollama-computer-use/README.md
+/ollama-and-open-computer-use:
+  en: 9f5daf2fe7d0ae7b
+  zh: 8c8dabacc06c4028

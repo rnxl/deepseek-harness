@@ -1,5 +1,7 @@
 # Ollama and Open Computer Use
 
+English | [中文](README.zh.md)
+
 This example adds a local Ollama provider and the Open Computer Use MCP server to Harness. The installed models appear under **Ollama (local)** in the standard model picker. Open Computer Use registers its tools through Harness's MCP manager.
 
 1. Start Ollama and install a local model with tool calling. For screenshot-driven tasks, use a model that supports both vision and tools.
